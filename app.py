@@ -5,7 +5,7 @@ from pathlib import Path
 from flask import Flask, render_template_string, request  # pyright: ignore[reportMissingImports]
 from sentence_transformers import SentenceTransformer
 
-from ask import (
+from rag import (
     CACHE_DIR,
     DOCS_DIR,
     EMBED_MODEL,
