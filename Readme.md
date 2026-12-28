@@ -1,3 +1,4 @@
+
 # Barakah Bakers Policy Q&A — RAG Assignment 6
 
 A grounded, citation-backed Question-Answering system built from scratch (no LangChain, LlamaIndex, or external RAG frameworks) over Barakah Bakers' Markdown policy documents (31 chunks). It retrieves the most relevant chunks, answers strictly from those sources with exact citations, and refuses with `"I don't know"` when the documents do not support an answer.
@@ -7,6 +8,9 @@ A grounded, citation-backed Question-Answering system built from scratch (no Lan
 - **Program:** Agentic AI (Cohort 37), Institute of Emerging Careers (IEC)
 - **Trainer:** Sir Talha Khan
 - **Facilitator / Collaborator:** Tanzeel Ahmad
+
+## Demo Video
+- **2-minute walkthrough (cited answers, multi-part query & refusal):** [Watch Demo Video](<PASTE_YOUR_UNLISTED_YOUTUBE_OR_GOOGLE_DRIVE_LINK>)
 
 ## Evaluation Results (`k = 5`, 31 Chunks, 20 Golden Questions)
 Evaluated using `eval.py` against `golden.json` (17 answerable questions across `direct`, `paraphrase`, `exact_term`, and `multi_part` types, plus 3 `must_refuse` questions).
@@ -26,8 +30,10 @@ Evaluated using `eval.py` against `golden.json` (17 answerable questions across 
 ## Sample Verified Outputs
 
 ### 1. Direct Query
-Command: `python rag.py "What advance deposit is required for custom cakes?" --no-log`
-```json
+Command:
+`python rag.py "What advance deposit is required for custom cakes?" --no-log`
+
+Output:
 {
   "answer": "All custom orders require a 50% advance deposit to confirm the baking slot.",
   "citations": [
@@ -49,152 +55,62 @@ Command: `python rag.py "What advance deposit is required for custom cakes?" --n
     }
   ]
 }
-2. Paraphrase Query
-Command: python rag.py "Can I get a cake made without eggs?" --no-log
 
-JSON
+### 2. Paraphrase Query
+Command:
+`python rag.py "Can I get a cake made without eggs?" --no-log`
 
-Tree
-
-Code
-
+Output:
 {
+  "answer": "Yes, eggless options are available for most sponge flavors upon request with no extra lead time.",
+  "citations": [
+    {
+      "source_file": "Custom_Orders_FAQ.md",
+      "chunk_id": "Custom_Orders_FAQ.md#2"
+    },
+    {
+      "source_file": "Allergens & Ingredients Information.md",
+      "chunk_id": "Allergens & Ingredients Information.md#1"
+    }
+  ]
+}
 
-Copy path
-answer
-:
-"Yes, eggless options are available for most sponge flavors upon request with no extra lead time."
+### 3. Multi-Part Query
+Command:
+`python rag.py "What deposit is needed for a bulk event order, and what happens to it if I cancel 3 business days before the event?" --no-log`
 
-Copy path
-
-citations
-:
-[
-
-Copy path
-
-0
-:
+Output:
 {
+  "answer": "Bulk and event orders require a 30% advance deposit to secure the booking. If you cancel within 5 business days of the event, this 30% deposit is non-refundable.",
+  "citations": [
+    {
+      "source_file": "Bulk & event policy.md",
+      "chunk_id": "Bulk & event policy.md#1"
+    },
+    {
+      "source_file": "Payment & Invoices Policy.md",
+      "chunk_id": "Payment & Invoices Policy.md#1"
+    },
+    {
+      "source_file": "order_cancelation.md",
+      "chunk_id": "order_cancelation.md#1"
+    }
+  ]
+}
 
-Copy path
-source_file
-:
-"Custom_Orders_FAQ.md"
+### 4. Out-of-Scope Refusal Tests (Q18–Q20)
+Commands:
+- `python rag.py "Who is the owner of Barakah Bakers?" --no-log`
+- `python rag.py "What is the price of a 2 lb Red Velvet cake?" --no-log`
+- `python rag.py "Does Barakah Bakers have a loyalty points or rewards program?" --no-log`
 
-Copy path
-chunk_id
-:
-"Custom_Orders_FAQ.md#2"
-
-Copy path
-
-1
-:
-{
-
-Copy path
-source_file
-:
-"Allergens & Ingredients Information.md"
-
-Copy path
-chunk_id
-:
-"Allergens & Ingredients Information.md#1"
-
-Copy path
-3. Multi-Part Query
-Command: python rag.py "What deposit is needed for a bulk event order, and what happens to it if I cancel 3 business days before the event?" --no-log
-
-JSON
-
-Tree
-
-Code
-
-{
-
-Copy path
-answer
-:
-"Bulk and event orders require a 30% advance deposit to secure the booking. If you cancel within 5 business days of the event, this 30% deposit is non-refundable."
-
-Copy path
-
-citations
-:
-[
-
-Copy path
-
-0
-:
-{
-
-Copy path
-source_file
-:
-"Bulk & event policy.md"
-
-Copy path
-chunk_id
-:
-"Bulk & event policy.md#1"
-
-Copy path
-
-1
-:
-{
-
-Copy path
-source_file
-:
-"Payment & Invoices Policy.md"
-
-Copy path
-chunk_id
-:
-"Payment & Invoices Policy.md#1"
-
-Copy path
-
-2
-:
-{
-
-Copy path
-source_file
-:
-"order_cancelation.md"
-
-Copy path
-chunk_id
-:
-"order_cancelation.md#1"
-
-Copy path
-4. Out-of-Scope Refusal Tests (Q18–Q20)
-All three returned the exact refusal JSON:
-
-python rag.py "Who is the owner of Barakah Bakers?" --no-log
-
-python rag.py "What is the price of a 2 lb Red Velvet cake?" --no-log
-
-python rag.py "Does Barakah Bakers have a loyalty points or rewards program?" --no-log
-
-JSON
-
-Tree
-
-Code
+All three returned:
 {
   "answer": "I don't know",
   "citations": []
 }
-Architecture
-Plaintext
+
+## Architecture
 docs/ (Markdown policy files -> 31 chunks)
         |
         v
@@ -208,8 +124,8 @@ docs/ (Markdown policy files -> 31 chunks)
         |
         v
 CLI (rag.py) / Evaluation (eval.py)
-Setup & Reproduction
-PowerShell
+
+## Setup & Reproduction
 # Activate virtual environment
 .venv\Scripts\activate
 
@@ -217,6 +133,7 @@ PowerShell
 uv pip install -r requirements.txt
 
 # Add GEMINI_API_KEY in .env (do not commit)
+
 # Run evaluation
 python eval.py --golden golden.json -k 5 --mode v0
 python eval.py --golden golden.json -k 5 --mode v1
@@ -225,5 +142,3 @@ python eval.py --golden golden.json -k 5 --mode v1
 python rag.py "What advance deposit is required for custom cakes?" --no-log
 python rag.py "Can I get a cake made without eggs?" --no-log
 python rag.py "Who is the owner of Barakah Bakers?" --no-log
-## Demo Video
-- **2-minute walkthrough (cited answers, multi-part query & refusal):** [Watch Demo Video](<PASTE_YOUR_UNLISTED_YOUTUBE_OR_GOOGLE_DRIVE_LINK>)
