@@ -10,7 +10,7 @@ A grounded, citation-backed Question-Answering system built from scratch (no Lan
 - **Facilitator / Collaborator:** Tanzeel Ahmad
 
 ## Demo Video
-- **2-minute walkthrough (cited answers, multi-part query & refusal):** [Watch Demo Video](<PASTE_YOUR_UNLISTED_YOUTUBE_OR_GOOGLE_DRIVE_LINK>)
+- **2-minute walkthrough (cited answers, multi-part query & refusal):** [Watch Demo Video](<https://www.loom.com/share/a21b026ce2fe4df2a4d41889ac0ee3d9>)
 
 ## Evaluation Results (`k = 5`, 31 Chunks, 20 Golden Questions)
 Evaluated using `eval.py` against `golden.json` (17 answerable questions across `direct`, `paraphrase`, `exact_term`, and `multi_part` types, plus 3 `must_refuse` questions).
